@@ -1134,25 +1134,32 @@ h1, h2, h3, h4 { color: var(--heading); }
   .title-block > div:first-child dd { color: #000; }
 }
 
-/* ===== Hero: product icons before "AVAP" and "Dilekçem 7/24" =====
-   AVAP: the symbol from the AVAP logo, unchanged (assets/avap-icon.svg).
-   Dilekçem 7/24: its app icon, corners rounded as on the lockup below. */
-.hero h1 span.hero-product {
-  display: inline-flex;
+/* ===== Hero: full product logos under the headline =====
+   AVAP: the whole logo (symbol + wordmark), never split.
+   Dilekçem 7/24: the same lockup as on dilekcem724.com (app icon + DİLEKÇEM + 7/24), colours unchanged. */
+.hero h1 span.hero-logos {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: .16em;
-  white-space: nowrap;
+  gap: .3em .45em;
+  margin-top: .3em;
 }
 
-.hero-icon {
+.hero-logo-avap {
   flex: none;
-  height: .8em;
   width: auto;
-  transform: translateY(-.03em);
+  height: clamp(3.25rem, 2.4rem + 2.6vw, 5rem);
 }
 
-.hero-icon-dilekcem {
-  width: .8em;
-  border-radius: .18em;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .18), 0 3px 8px rgba(6, 69, 47, .2);
+.hero h1 span.hero-ve {
+  font-size: .62em;
+  line-height: 1;
 }
+
+.hero h1 span.dilekcem-lockup {
+  display: inline-flex;
+  font-size: clamp(21px, 15px + 1.2vw, 30px);
+  line-height: 1;
+}
+
+.hero h1 .dilekcem-lockup span { display: inline-block; }
