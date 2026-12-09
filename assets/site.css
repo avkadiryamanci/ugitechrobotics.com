@@ -1188,3 +1188,50 @@ h1, h2, h3, h4 { color: var(--heading); }
 
   .section-vision .section-head h2 { margin: 0; }
 }
+
+/* ===== Phones: straight, even layout ===== */
+@media (max-width: 39.99em) {
+  /* Hero: both logos stacked, left-aligned, same height. "ve" stays for screen readers. */
+  .hero h1 span.hero-logos {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .6rem;
+    margin-top: .55rem;
+  }
+
+  .hero h1 span.hero-ve {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .hero-logo-avap { height: 3.25rem; }                          /* 52px */
+  .hero h1 span.dilekcem-lockup { font-size: 20.7px; }          /* app icon 2.51em ≈ 52px, same as the AVAP logo */
+
+  /* Buttons: full width, one under the other */
+  .hero .actions { flex-direction: column; align-items: stretch; }
+  .hero .actions .button,
+  .product-service .actions .button { width: 100%; }
+
+  .hero-mark { width: min(100%, 15rem); }
+
+  /* Hakkımızda title block: one column so values do not break mid-line */
+  .title-block { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Larger tap areas for standalone links */
+.product .product-link a,
+.footer-links a {
+  display: inline-block;
+  padding-block: .55rem;
+}
+
+.footer-links { gap: 0 1.5rem; }
+
+.legal dd a {
+  display: inline-block;
+  padding-block: .45rem;
+}
